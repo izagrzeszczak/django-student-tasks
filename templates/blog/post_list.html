@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Posty{% endblock %}
+{% block content %}
+<h1 class="mb-3">Opublikowane posty</h1>
+{% for post in posts %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">
+        <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
+      </h5>
+      <div class="text-muted small">
+        {{ post.author.username }} • {{ post.created_at|date:"Y-m-d H:i" }}
+      </div>
+      <div class="mt-2">
+        {% for c in post.categories.all %}
+          <a class="badge text-bg-secondary text-decoration-none" href="{% url 'category_posts' c.id %}">{{ c.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <p>Brak postów.</p>
+{% endfor %}
+{% endblock %}

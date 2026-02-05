@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<h1 class="mb-3">Profil</h1>
+
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card card-body">
+      <h5 class="mb-3">Dane</h5>
+      <p><b>Użytkownik:</b> {{ user.username }}</p>
+      <p><b>Email:</b> {{ user.email|default:"(brak)" }}</p>
+      {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" class="img-fluid rounded" alt="avatar">
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card card-body">
+      <h5 class="mb-3">Edytuj profil</h5>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary">Zapisz</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
